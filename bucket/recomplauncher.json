@@ -1,0 +1,35 @@
+{
+    "version": "0.95.0-beta.3",
+    "description": "Launcher for installing, updating and playing recompiled and decompiled PC games.",
+    "homepage": "https://recomplauncher.com",
+    "license": "GPL-3.0-or-later",
+    "notes": [
+        "Keep 'Update RecompLauncher Automatically' disabled, decline in-app launcher updates and use Scoop to update instead.",
+        "Microsoft Edge WebView2 Runtime must be installed."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.3/RecompLauncher_0.95.0-beta.3_x64-setup.exe#/dl.7z",
+            "hash": "5f94ebc707315a0035e92ef6fe913d58d1a5e84bbdeb7fa684fe378f10632983"
+        }
+    },
+    "post_install": "Remove-Item \"$dir\\`$*\", \"$dir\\Uninstall*\" -Force -Recurse -ErrorAction Ignore",
+    "shortcuts": [
+        [
+            "recomplauncher.exe",
+            "RecompLauncher"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/elripalda/RecompLauncher/releases?per_page=1",
+        "jsonpath": "$[0].tag_name",
+        "regex": "^v([\\d.]+(?:-[\\w.-]+)?)$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/elripalda/RecompLauncher/releases/download/v$version/RecompLauncher_$version_x64-setup.exe#/dl.7z"
+            }
+        }
+    }
+}
